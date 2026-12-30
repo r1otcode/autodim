@@ -30,10 +30,11 @@ Safety nets: nothing is ever dimmed when only one display is active, brightness 
 Requires macOS 13 or later and the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone https://github.com/r1otcode/autodim.git
+git clone --depth=1 https://github.com/r1otcode/autodim.git
 cd autodim
-./build.sh
-open ~/Applications/Autodim.app
+./build.sh && open ~/Applications/Autodim.app
+cd ../
+rm -rf ./autodim
 ```
 
 `build.sh` compiles the single Swift file, assembles `Autodim.app` in `~/Applications` (pass another directory as the first argument if you prefer) and ad-hoc signs it. There is no prebuilt download on purpose: an un-notarized app downloaded from the internet would be blocked by Gatekeeper, while one you build yourself just runs.
